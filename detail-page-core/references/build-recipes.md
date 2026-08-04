@@ -143,6 +143,70 @@ imgNode.blendMode = "MULTIPLY";     // 짙은 피사체는 "DARKEN"
 ```
 - 기존 원본 사진을 `clone()`하면 원래 blendMode가 보존된다. **새로 넣은 사진은 blendMode를 명시하지 않으면 "깡"으로 들어간다** — 배경 톤과 겹치는 누끼면 반드시 지정.
 
+### 3-F. 타이틀 줄바꿈 균형 (어절 경계 + 폭 균등) — 검증됨
+
+Figma에는 `word-break: keep-all`도 `text-wrap: balance`도 없다. 한글은 음절 사이에서 끊기고, 줄바꿈은 그리디라 아랫줄이 토막 난다. **대상·의미 판정 규칙은 `design-dna/03` §6** — 여기 코드는 그 판정이 끝난 노드에만 쓴다.
+
+측정 원리: Figma에 `measureText`가 없다. 유일한 실측 경로는 **페이지 루트로 뺀 clone 프로브**를 `WIDTH_AND_HEIGHT`(hug)로 두고 `width`를 읽는 것 — 대입 직후 **동기적으로** 갱신된다.
+
+> ★ **프로브를 `characters` 대입으로 만들지 말 것.** `characters`에 문자열을 넣으면 **첫 글자 스타일이 전체에 적용돼** 혼합 스타일 노드(3-A 인라인 강조, 크기 섞인 마커)의 폭이 통째로 왜곡된다. 실측 사고: 두 줄이 485/486px로 이미 잘 맞던 노드가 "폭 초과+어절 절단"으로 오판됨. **`clone()` + `deleteCharacters()` 트리밍**을 쓰면 구간별 스타일이 보존돼 정확하다.
+
+```js
+const NLc = String.fromCharCode(10), LS = String.fromCharCode(8232), SP = String.fromCharCode(32);
+// LS = U+2028 소프트 개행 (\n = 문단개행이라 금지, →03 §6-3)
+
+function balanceTitle(node, opts) {          // ★ 호출 전에 node의 폰트를 전부 loadFontAsync 해둘 것
+  opts = opts || {};
+  const W = opts.maxWidth || node.width, chars = node.characters, L = chars.length;
+  const trash = [];
+  const widthOf = (s, e) => {                        // [s,e) 구간의 실측 1줄 폭 (스타일 보존)
+    const p = node.clone();
+    figma.currentPage.appendChild(p);               // ★ 원본 부모(오토레이아웃)에서 반드시 빼낸다
+    p.x = 99999; p.y = 99999;                       // 캔버스 밖 — 렌더 간섭 없음
+    p.textAutoResize = 'WIDTH_AND_HEIGHT';
+    if (e < L) p.deleteCharacters(e, L);
+    if (s > 0) p.deleteCharacters(0, s);
+    trash.push(p); return p.width;
+  };
+
+  const bounds = []; let s0 = 0;                     // ★ 기존 문단(\n·U+2028)은 보존 — 통짜로 잇지 않는다
+  for (let i = 0; i < L; i++) if (chars[i] === NLc || chars[i] === LS) { bounds.push([s0, i]); s0 = i + 1; }
+  bounds.push([s0, L]);
+
+  const reports = [];
+  for (const [a, b] of bounds) {
+    if (b - a < 2 || widthOf(a, b) <= W) continue;   // 넘치는 문단만 처리
+    const cands = [];
+    for (let i = a; i < b; i++) {
+      if (chars[i] !== SP) continue;                 // 후보는 어절(공백) 경계만
+      const wa = widthOf(a, i), wb = widthOf(i + 1, b);
+      if (wa > W || wb > W) continue;                // 두 줄 다 폭 이내여야 후보
+      cands.push({ at: i, a: chars.slice(a, i), b: chars.slice(i + 1, b),
+                   wa: Math.round(wa), wb: Math.round(wb), diff: Math.round(Math.abs(wa - wb)) });
+    }
+    cands.sort((x, y) => x.diff - y.diff);           // 폭 차이 최소 순
+    reports.push({ candidates: cands.slice(0, 3), pick: cands[opts.rank || 0] || null });
+  }
+  for (const p of trash) p.remove();
+
+  if (opts.apply === true) {
+    const picks = reports.map(r => r.pick).filter(Boolean).sort((x, y) => y.at - x.at);  // 뒤에서부터(인덱스 보존)
+    for (const p of picks) {                          // 공백을 U+2028로 치환 — characters 통짜 대입 금지
+      node.deleteCharacters(p.at, p.at + 1);
+      node.insertCharacters(p.at, LS, 'BEFORE');
+    }
+    node.layoutSizingVertical = 'HUG';                // 높이 재계산 강제 (→troubleshooting T3)
+  }
+  return reports;
+}
+```
+
+- **2단 운용이 기본**: 먼저 `apply` 없이 호출해 후보 3개를 받아 **의미가 끊기지 않는지 검토**하고, 고른 순위로 `{rank:n, apply:true}` 재호출. 최소 diff가 항상 좋은 분할은 아니다(`03` §6-2).
+- **폰트는 스테이지 조작 전에 선로드.** 대상 노드들의 폰트를 `getStyledTextSegments(['fontName'])`로 모아 **먼저 전부** `loadFontAsync` 한 뒤 clone·`textAutoResize`를 건드린다. 순서를 바꾸면 `Cannot write to node with unloaded font`로 죽는다(실측).
+- **적용도 `deleteCharacters`+`insertCharacters`로.** `node.characters = a + LS + b`는 인라인 강조·크기 혼합을 전부 날린다.
+- **넘치는데 후보가 0개면** 2줄에 못 담는 것 — 개행을 늘리지 말고 카피를 줄인다(→ `04-copy`).
+- **역방향 감사**(기존 파일에서 어절 절단 노드 찾기): 같은 `widthOf`로 컨테이너 폭에 들어가는 최대 prefix를 이진탐색한 뒤, 그 경계 앞뒤 두 글자가 **둘 다 한글**(`AC00–D7A3`/`1100–11FF`/`3130–318F`)이면 어절 절단이다. 경계가 라틴 단어·숫자런 안이면 Figma는 실제로 안 끊으므로 **오탐**이다(렌더 대조로 확인).
+
 ---
 
 ## 4. 기술 함정 → `troubleshooting.md`로 이관
