@@ -6,13 +6,14 @@
 
   "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" \
     --headless=new --disable-gpu --hide-scrollbars --virtual-time-budget=10000 \
-    --window-size=860,1620 \
+    --window-size=860,1950 \
     --screenshot=docs/assets/update-YYYY-MM-DD.png \
     "file://$(pwd)/docs/update-card/update-card.html"
 
   --window-size 의 높이는 .card 의 height 와 반드시 일치시킬 것 (행 수에 따라 조정).
   색 토큰·서체는 detail-page-core/references/brands/demo-browser-ui.md 가 정본.
   스크린샷 시연(.shot img)은 실제 Figma 렌더 크롭만 사용 — HTML 재현 금지.
+  본문 조판은 03-typography §6-2-⑤ 묶음 규칙 준수 — 따옴표 묶음은 nowrap, 결합 표현은 &nbsp;.
 -->
 <html lang="ko">
 <head>
@@ -31,7 +32,7 @@
   html,body{background:var(--ink)}
   body{font-family:"Pretendard Variable",Pretendard,sans-serif;-webkit-font-smoothing:antialiased}
   .mono{font-family:"JetBrains Mono",monospace}
-  .card{width:860px;height:1620px;background:var(--ink);display:flex;flex-direction:column;align-items:center;padding:72px 56px 0}
+  .card{width:860px;height:1950px;background:var(--ink);display:flex;flex-direction:column;align-items:center;padding:72px 56px 0}
   .pill{background:var(--orange);color:var(--white);border-radius:999px;padding:16px 34px;
         font-family:"JetBrains Mono",monospace;font-weight:700;font-size:22px;letter-spacing:.14em}
   h1{color:var(--white);font-weight:800;font-size:62px;line-height:1.22;text-align:center;margin-top:40px;letter-spacing:-.01em}
@@ -42,21 +43,23 @@
   .dot{width:16px;height:16px;border-radius:50%}
   .url{position:absolute;left:50%;transform:translateX(-50%);background:var(--chrome);color:#E9E7E3;
        border-radius:999px;padding:9px 26px;font-family:"JetBrains Mono",monospace;font-size:17px;font-weight:500}
-  .items{padding:14px 40px 18px}
+  .items{padding:14px 40px 34px}
   .item{display:flex;align-items:flex-start;gap:18px;padding:24px 0;border-bottom:1px solid var(--line)}
   .item:last-child{border-bottom:none}
   .tag{flex:none;font-family:"JetBrains Mono",monospace;font-weight:700;font-size:14px;letter-spacing:.08em;
        color:var(--orange);border:2px solid var(--orange);border-radius:999px;padding:6px 14px;margin-top:2px}
   .txt{color:var(--ink);font-size:23px;line-height:1.5;font-weight:500;word-break:keep-all}
   .txt b{font-weight:800}
+  .txt .grp{white-space:nowrap}
   .foot{margin-top:auto;padding:34px 0 40px;color:var(--gray);font-family:"JetBrains Mono",monospace;font-size:19px}
   /* 실측 시연 (실제 Figma 렌더 크롭) */
   .shot{padding:26px 40px 8px}
   .shot-label{display:flex;align-items:center;gap:12px;margin-bottom:12px}
   .shot-label .mono{font-size:15px;font-weight:700;letter-spacing:.1em}
+  .shot-label .grp{white-space:nowrap}
   .shot-label .bad-t{color:var(--bad)}
   .shot-label .good-t{color:var(--good)}
-  .shot-label .desc{font-size:20px;color:var(--ink);font-weight:500;word-break:keep-all}
+  .shot-label .desc{font-size:20px;line-height:1.4;color:var(--ink);font-weight:500;word-break:keep-all}
   .shot img{width:100%;border-radius:12px;display:block}
   .divider{height:1px;background:var(--line);margin:22px 40px 0}
   .how{padding:8px 40px 4px}
@@ -80,9 +83,9 @@
       <div class="url">changelog · 2026-08-06</div>
     </div>
 
-    <!-- 실제 Figma 렌더 (폭 720px · 48px 한글 제목 실측) -->
+    <!-- 실제 Figma 렌더 (이 카드의 문구 그대로 · 폭 656px 실측) -->
     <div class="shot">
-      <div class="shot-label"><span class="mono bad-t">BEFORE</span><span class="desc">피그마 자동 줄바꿈 — 단어 중간이 잘립니다 (&ldquo;&hellip;이미 결 / 정됩니다&rdquo;)</span></div>
+      <div class="shot-label"><span class="mono bad-t">BEFORE</span><span class="desc">피그마 자동 줄바꿈 — 단어 중간이 잘립니다 (<span class="grp">&ldquo;&hellip;했 / 습니다&rdquo;,</span> <span class="grp">&ldquo;&hellip;넘 / 겨줘요!&rdquo;</span>)</span></div>
       <img src="../assets/line-balance-before.png" alt="자동 줄바꿈 — 어절 중간 절단">
     </div>
     <div class="shot">
@@ -94,11 +97,11 @@
 
     <!-- 알고리즘 설명 -->
     <div class="how"><div class="how-title">HOW IT WORKS</div></div>
-    <div class="items" style="padding-top:0;padding-bottom:34px">
-      <div class="item"><div class="tag">1 측정</div><div class="txt"><b>띄어쓰기 경계마다 실측</b> — &ldquo;여기서 넘기면 위·아래 줄이 각각 몇 px인지&rdquo;를 피그마 안에서 전부 재봅니다</div></div>
-      <div class="item"><div class="tag">2 선별</div><div class="txt"><b>두 줄 다 폭 안에 들어가는 지점만</b> 후보로 남기고, 위아래 폭 차이가 작은 순으로 줄 세웁니다</div></div>
-      <div class="item"><div class="tag">3 의미</div><div class="txt"><b>폭 1등이라도 말 덩어리를 가르면 반려</b> — &ldquo;수확 시기&rdquo;를 &ldquo;수확 / 시기&rdquo;로 찢는 후보는 건너뜁니다</div></div>
-      <div class="item"><div class="tag">4 적용</div><div class="txt"><b>소프트 줄바꿈(Shift+Enter)으로 교체</b> — 문단 간격을 안 건드리고, 글자 크기·굵기 섞임도 그대로 보존됩니다</div></div>
+    <div class="items" style="padding-top:0">
+      <div class="item"><div class="tag">1 측정</div><div class="txt"><b>띄어쓰기 경계마다 실측</b> — &ldquo;여기서 넘기면 위·아래 줄이 각각 몇&nbsp;px인지&rdquo;를 피그마 안에서 전부 재봅니다</div></div>
+      <div class="item"><div class="tag">2 선별</div><div class="txt"><b>두 줄 다 폭 안에 들어가는 지점만</b> 후보로 남기고, 위아래 폭&nbsp;차이가 작은 순으로 줄 세웁니다</div></div>
+      <div class="item"><div class="tag">3 의미</div><div class="txt"><b>말 덩어리는 가르지 않습니다</b> — <span class="grp">&ldquo;수확 시기&rdquo;</span>·<span class="grp">&ldquo;몇&nbsp;px인지&rdquo;</span>처럼 따옴표·괄호로 묶였거나 의미가 한 묶음이면, 폭 1등 후보라도 반려하고 함께 넘깁니다</div></div>
+      <div class="item"><div class="tag">4 적용</div><div class="txt"><b>소프트 줄바꿈(Shift+Enter)으로 교체</b> — 문단 간격을 안&nbsp;건드리고, 글자 크기·굵기 섞임도 그대로 보존됩니다</div></div>
     </div>
   </div>
 

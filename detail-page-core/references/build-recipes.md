@@ -173,12 +173,27 @@ function balanceTitle(node, opts) {          // ★ 호출 전에 node의 폰트
   for (let i = 0; i < L; i++) if (chars[i] === NLc || chars[i] === LS) { bounds.push([s0, i]); s0 = i + 1; }
   bounds.push([s0, L]);
 
+  const banned = new Array(L).fill(false);           // ★ 따옴표·괄호 안 공백은 후보 제외 (→03 §6-2-⑤)
+  {
+    const OPEN = {'(':')','[':']','{':'}','“':'”','‘':'’','「':'」','『':'』','（':'）'};
+    const CLOSE = {}; for (const k in OPEN) CLOSE[OPEN[k]] = 1;
+    const stack = []; let dq = false, sq = false;    // 직선 따옴표("·')는 토글로 짝 판정
+    for (let i = 0; i < L; i++) {
+      const ch = chars[i];
+      if (ch === '"') dq = !dq;
+      else if (ch === "'") sq = !sq;
+      else if (OPEN[ch]) stack.push(ch);
+      else if (CLOSE[ch] && stack.length) stack.pop();
+      else if (ch === SP && (dq || sq || stack.length)) banned[i] = true;
+    }
+  }
+
   const reports = [];
   for (const [a, b] of bounds) {
     if (b - a < 2 || widthOf(a, b) <= W) continue;   // 넘치는 문단만 처리
     const cands = [];
     for (let i = a; i < b; i++) {
-      if (chars[i] !== SP) continue;                 // 후보는 어절(공백) 경계만
+      if (chars[i] !== SP || banned[i]) continue;    // 후보는 어절(공백) 경계만 + 묶음 내부 제외
       const wa = widthOf(a, i), wb = widthOf(i + 1, b);
       if (wa > W || wb > W) continue;                // 두 줄 다 폭 이내여야 후보
       cands.push({ at: i, a: chars.slice(a, i), b: chars.slice(i + 1, b),
@@ -202,6 +217,7 @@ function balanceTitle(node, opts) {          // ★ 호출 전에 node의 폰트
 ```
 
 - **2단 운용이 기본**: 먼저 `apply` 없이 호출해 후보 3개를 받아 **의미가 끊기지 않는지 검토**하고, 고른 순위로 `{rank:n, apply:true}` 재호출. 최소 diff가 항상 좋은 분할은 아니다(`03` §6-2).
+- **묶음 단위 처리 분담**: 따옴표·괄호 내부 공백은 위 `banned`가 **기계적으로** 제외한다. `몇 px인지`·`폭 차이`·`안 건드리고` 같은 결합 표현은 기계 판정이 안 되므로 **rank 검토 단계에서 거른다**(→ `03` §6-2-⑤).
 - **폰트는 스테이지 조작 전에 선로드.** 대상 노드들의 폰트를 `getStyledTextSegments(['fontName'])`로 모아 **먼저 전부** `loadFontAsync` 한 뒤 clone·`textAutoResize`를 건드린다. 순서를 바꾸면 `Cannot write to node with unloaded font`로 죽는다(실측).
 - **적용도 `deleteCharacters`+`insertCharacters`로.** `node.characters = a + LS + b`는 인라인 강조·크기 혼합을 전부 날린다.
 - **넘치는데 후보가 0개면** 2줄에 못 담는 것 — 개행을 늘리지 말고 카피를 줄인다(→ `04-copy`).
