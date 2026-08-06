@@ -6,14 +6,14 @@
 
   "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" \
     --headless=new --disable-gpu --hide-scrollbars --virtual-time-budget=10000 \
-    --window-size=860,2080 \
+    --window-size=860,2140 \
     --screenshot=docs/assets/update-YYYY-MM-DD.png \
     "file://$(pwd)/docs/update-card/update-card.html"
 
   --window-size 의 높이는 .card 의 height 와 반드시 일치시킬 것 (행 수에 따라 조정).
   색 토큰·서체는 detail-page-core/references/brands/demo-browser-ui.md 가 정본.
   스크린샷 시연(.shot img)은 실제 Figma 렌더 크롭만 사용 — HTML 재현 금지.
-  본문 조판은 03-typography §6-2-⑤ 묶음 규칙 준수 — 따옴표 묶음은 nowrap, 결합 표현은 &nbsp;.
+  카드 텍스트 조판 관행: 따옴표 묶음은 nowrap, 결합 표현은 &nbsp; (읽기 편의 — 스킬 규칙 아님).
 -->
 <html lang="ko">
 <head>
@@ -32,7 +32,7 @@
   html,body{background:var(--ink)}
   body{font-family:"Pretendard Variable",Pretendard,sans-serif;-webkit-font-smoothing:antialiased}
   .mono{font-family:"JetBrains Mono",monospace}
-  .card{width:860px;height:2080px;background:var(--ink);display:flex;flex-direction:column;align-items:center;padding:72px 56px 0}
+  .card{width:860px;height:2140px;background:var(--ink);display:flex;flex-direction:column;align-items:center;padding:72px 56px 0}
   .pill{background:var(--orange);color:var(--white);border-radius:999px;padding:16px 34px;
         font-family:"JetBrains Mono",monospace;font-weight:700;font-size:22px;letter-spacing:.14em}
   h1{color:var(--white);font-weight:800;font-size:62px;line-height:1.22;text-align:center;margin-top:40px;letter-spacing:-.01em}
@@ -64,6 +64,8 @@
   .divider{height:1px;background:var(--line);margin:22px 40px 0}
   .how{padding:8px 40px 4px}
   .how-title{font-family:"JetBrains Mono",monospace;font-weight:700;font-size:15px;letter-spacing:.1em;color:var(--gray);margin:18px 0 2px}
+  .how-scope{font-size:19px;color:var(--gray);font-weight:500;word-break:keep-all;line-height:1.5;margin:6px 0 0}
+  .how-scope b{color:var(--ink);font-weight:700}
 </style>
 </head>
 <body>
@@ -96,7 +98,7 @@
     <div class="divider"></div>
 
     <!-- 알고리즘 설명 -->
-    <div class="how"><div class="how-title">HOW IT WORKS</div></div>
+    <div class="how"><div class="how-title">HOW IT WORKS</div><div class="how-scope">적용 대상 — 기획서에서 <b>제목·강조 역할</b>인 텍스트가 <b>2줄이 될 때만</b> · 본문 제외 · 완료 전 검수 체크리스트에서 전수 확인</div></div>
     <div class="items" style="padding-top:0">
       <div class="item"><div class="tag">1 측정</div><div class="txt"><b>띄어쓰기 경계마다 실측</b> — &ldquo;여기서 넘기면 위·아래 줄이 각각 몇&nbsp;px인지&rdquo;를 피그마 안에서 전부 재봅니다</div></div>
       <div class="item"><div class="tag">2 선별</div><div class="txt"><b>두 줄 다 폭 안에 들어가는 지점만</b> 후보로 남기고, 위아래 폭&nbsp;차이가 작은 순으로 줄 세웁니다</div></div>
