@@ -6,7 +6,7 @@
 
   "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" \
     --headless=new --disable-gpu --hide-scrollbars --virtual-time-budget=10000 \
-    --window-size=860,2140 \
+    --window-size=860,1480 \
     --screenshot=docs/assets/update-YYYY-MM-DD.png \
     "file://$(pwd)/docs/update-card/update-card.html"
 
@@ -32,7 +32,7 @@
   html,body{background:var(--ink)}
   body{font-family:"Pretendard Variable",Pretendard,sans-serif;-webkit-font-smoothing:antialiased}
   .mono{font-family:"JetBrains Mono",monospace}
-  .card{width:860px;height:2140px;background:var(--ink);display:flex;flex-direction:column;align-items:center;padding:72px 56px 0}
+  .card{width:860px;height:1480px;background:var(--ink);display:flex;flex-direction:column;align-items:center;padding:72px 56px 0}
   .pill{background:var(--orange);color:var(--white);border-radius:999px;padding:16px 34px;
         font-family:"JetBrains Mono",monospace;font-weight:700;font-size:22px;letter-spacing:.14em}
   h1{color:var(--white);font-weight:800;font-size:62px;line-height:1.22;text-align:center;margin-top:40px;letter-spacing:-.01em}
@@ -73,42 +73,31 @@
   <div class="pill">UPDATE</div>
 
   <!-- [EDIT] 헤드라인 (1~2줄) -->
-  <h1>이번에는 줄 넘김 스킬을<br>업데이트 했습니다</h1>
+  <h1>그릇의 계약과<br>역할 사전이 생겼습니다</h1>
 
   <!-- [EDIT] 서브 -->
-  <div class="sub">2줄이 넘어가는 제목일 경우 단어 단위로 줄을 넘겨줘요!</div>
+  <div class="sub">내용이 늘면 그릇이 따라 늘고, 모든 요소가 제 이름과 등급을 갖습니다</div>
 
   <div class="window">
     <div class="bar">
       <div class="dots"><div class="dot" style="background:var(--r)"></div><div class="dot" style="background:var(--y)"></div><div class="dot" style="background:var(--g)"></div></div>
       <!-- [EDIT] 날짜 -->
-      <div class="url">changelog · 2026-08-06</div>
+      <div class="url">changelog · 2026-09-03</div>
     </div>
 
-    <!-- 실제 Figma 렌더 (이 카드의 문구 그대로 · 폭 656px 실측) -->
-    <div class="shot">
-      <div class="shot-label"><span class="mono bad-t">BEFORE</span><span class="desc">피그마 자동 줄바꿈 — 단어 중간이 잘립니다 (<span class="grp">&ldquo;&hellip;했 / 습니다&rdquo;,</span> <span class="grp">&ldquo;&hellip;넘 / 겨줘요!&rdquo;</span>)</span></div>
-      <img src="../assets/line-balance-before.png" alt="자동 줄바꿈 — 어절 중간 절단">
-    </div>
-    <div class="shot">
-      <div class="shot-label"><span class="mono good-t">AFTER</span><span class="desc">스킬 적용 — 단어 단위로 넘기고, 두 줄 폭도 비슷하게 맞춥니다</span></div>
-      <img src="../assets/line-balance-after.png" alt="줄바꿈 균형 적용 — 어절 보존">
-    </div>
-
-    <div class="divider"></div>
-
-    <!-- 알고리즘 설명 -->
-    <div class="how"><div class="how-title">HOW IT WORKS</div><div class="how-scope">적용 대상 — 기획서에서 <b>제목·강조 역할</b>인 텍스트가 <b>2줄이 될 때만</b> · 본문 제외 · 완료 전 검수 체크리스트에서 전수 확인</div></div>
-    <div class="items" style="padding-top:0">
-      <div class="item"><div class="tag">1 측정</div><div class="txt"><b>띄어쓰기 경계마다 실측</b> — &ldquo;여기서 넘기면 위·아래 줄이 각각 몇&nbsp;px인지&rdquo;를 피그마 안에서 전부 재봅니다</div></div>
-      <div class="item"><div class="tag">2 선별</div><div class="txt"><b>두 줄 다 폭 안에 들어가는 지점만</b> 후보로 남기고, 위아래 폭&nbsp;차이가 작은 순으로 줄 세웁니다</div></div>
-      <div class="item"><div class="tag">3 의미</div><div class="txt"><b>말 덩어리는 가르지 않습니다</b> — <span class="grp">&ldquo;수확 시기&rdquo;</span>·<span class="grp">&ldquo;몇&nbsp;px인지&rdquo;</span>처럼 따옴표·괄호로 묶였거나 의미가 한 묶음이면, 폭 1등 후보라도 반려하고 함께 넘깁니다</div></div>
-      <div class="item"><div class="tag">4 적용</div><div class="txt"><b>소프트 줄바꿈(Shift+Enter)으로 교체</b> — 문단 간격을 안&nbsp;건드리고, 글자 크기·굵기 섞임도 그대로 보존됩니다</div></div>
+    <!-- [EDIT] 변경 행 -->
+    <div class="items">
+      <div class="item"><div class="tag">08 계약</div><div class="txt"><b>글자를 담는 그릇은 세로로 잠그지 않습니다</b> — 내용이 늘면 그릇이 따라 늘어요. 정본 실측에서 잘림 사고 전부가 <span class="grp">&ldquo;잠근 그릇&rdquo;</span>에서 났습니다</div></div>
+      <div class="item"><div class="tag">판정식</div><div class="txt"><b>완료 전에 기계가 전수 검사합니다</b> — 세로·가로 넘침을 수치로 잡아내요. 스크린샷으로는 잘린 글이 <span class="grp">&ldquo;원래 짧은 글&rdquo;</span>처럼 보이거든요</div></div>
+      <div class="item"><div class="tag">09 사전</div><div class="txt"><b>역할&nbsp;22종 사전 + 블록&nbsp;33종 카탈로그</b> — 소구·캡션·마커·배지를 상대 관계로 판정하고, 크기 사다리와 색 배타성(회색은 각주 전용)으로 등급을 지킵니다</div></div>
+      <div class="item"><div class="tag">리스트</div><div class="txt"><b>불릿이 첫 줄에 딱 붙습니다</b> — 마커를 본문과 같은 글자로 만들거나, 공식(<span class="grp">래퍼높이&nbsp;=&nbsp;글자크기&nbsp;×&nbsp;행간</span>)으로 정렬합니다</div></div>
+      <div class="item"><div class="tag">섀도</div><div class="txt"><b>그림자가 경계에 깎이면 무조건 반려</b> — 섀도는 그룹 래퍼에 한&nbsp;번만, 마스크에 잘린 장식도 금지입니다</div></div>
+      <div class="item"><div class="tag">타이포</div><div class="txt"><b>카피를 두 등급으로 나눕니다</b> — 대충 봐도 읽혀야 할 문장과 집중해서 읽는 문장(카드 안 본문)을 구분해 크기를 정합니다</div></div>
     </div>
   </div>
 
   <!-- [EDIT] 푸터 날짜 -->
-  <div class="foot">detail-page-core · changelog 2026-08-06</div>
+  <div class="foot">detail-page-core · changelog 2026-09-03</div>
 </div>
 </body>
 </html>
