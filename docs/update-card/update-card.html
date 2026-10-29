@@ -6,7 +6,7 @@
 
   "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" \
     --headless=new --disable-gpu --hide-scrollbars --virtual-time-budget=10000 \
-    --window-size=860,1480 \
+    --window-size=860,1788 \
     --screenshot=docs/assets/update-YYYY-MM-DD.png \
     "file://$(pwd)/docs/update-card/update-card.html"
 
@@ -32,7 +32,7 @@
   html,body{background:var(--ink)}
   body{font-family:"Pretendard Variable",Pretendard,sans-serif;-webkit-font-smoothing:antialiased}
   .mono{font-family:"JetBrains Mono",monospace}
-  .card{width:860px;height:1480px;background:var(--ink);display:flex;flex-direction:column;align-items:center;padding:72px 56px 0}
+  .card{width:860px;height:1788px;background:var(--ink);display:flex;flex-direction:column;align-items:center;padding:72px 56px 0}
   .pill{background:var(--orange);color:var(--white);border-radius:999px;padding:16px 34px;
         font-family:"JetBrains Mono",monospace;font-weight:700;font-size:22px;letter-spacing:.14em}
   h1{color:var(--white);font-weight:800;font-size:62px;line-height:1.22;text-align:center;margin-top:40px;letter-spacing:-.01em}
@@ -47,9 +47,10 @@
   .item{display:flex;align-items:flex-start;gap:18px;padding:24px 0;border-bottom:1px solid var(--line)}
   .item:last-child{border-bottom:none}
   .tag{flex:none;font-family:"JetBrains Mono",monospace;font-weight:700;font-size:14px;letter-spacing:.08em;
-       color:var(--orange);border:2px solid var(--orange);border-radius:999px;padding:6px 14px;margin-top:2px}
+       color:var(--orange);border:2px solid var(--orange);border-radius:999px;padding:6px 0;margin-top:2px;width:72px;text-align:center}
   .txt{color:var(--ink);font-size:23px;line-height:1.5;font-weight:500;word-break:keep-all}
-  .txt b{font-weight:800}
+  .txt b{display:block;font-weight:800;margin-bottom:6px}
+  .txt .l{display:block}
   .txt .grp{white-space:nowrap}
   .foot{margin-top:auto;padding:34px 0 40px;color:var(--gray);font-family:"JetBrains Mono",monospace;font-size:19px}
   /* 실측 시연 (실제 Figma 렌더 크롭) */
@@ -73,10 +74,10 @@
   <div class="pill">UPDATE</div>
 
   <!-- [EDIT] 헤드라인 (1~2줄) -->
-  <h1>그릇의 계약과<br>역할 사전이 생겼습니다</h1>
+  <h1>잘리는 글을 없애고<br>글자 크기를 정리했어요</h1>
 
   <!-- [EDIT] 서브 -->
-  <div class="sub">내용이 늘면 그릇이 따라 늘고, 모든 요소가 제 이름과 등급을 갖습니다</div>
+  <div class="sub">글 상자는 글 길이만큼 늘어나고,<br>글자 크기와 색은 맡은 역할대로 정해져요</div>
 
   <div class="window">
     <div class="bar">
@@ -87,12 +88,12 @@
 
     <!-- [EDIT] 변경 행 -->
     <div class="items">
-      <div class="item"><div class="tag">08 계약</div><div class="txt"><b>글자를 담는 그릇은 세로로 잠그지 않습니다</b> — 내용이 늘면 그릇이 따라 늘어요. 정본 실측에서 잘림 사고 전부가 <span class="grp">&ldquo;잠근 그릇&rdquo;</span>에서 났습니다</div></div>
-      <div class="item"><div class="tag">판정식</div><div class="txt"><b>완료 전에 기계가 전수 검사합니다</b> — 세로·가로 넘침을 수치로 잡아내요. 스크린샷으로는 잘린 글이 <span class="grp">&ldquo;원래 짧은 글&rdquo;</span>처럼 보이거든요</div></div>
-      <div class="item"><div class="tag">09 사전</div><div class="txt"><b>역할&nbsp;22종 사전 + 블록&nbsp;33종 카탈로그</b> — 소구·캡션·마커·배지를 상대 관계로 판정하고, 크기 사다리와 색 배타성(회색은 각주 전용)으로 등급을 지킵니다</div></div>
-      <div class="item"><div class="tag">리스트</div><div class="txt"><b>불릿이 첫 줄에 딱 붙습니다</b> — 마커를 본문과 같은 글자로 만들거나, 공식(<span class="grp">래퍼높이&nbsp;=&nbsp;글자크기&nbsp;×&nbsp;행간</span>)으로 정렬합니다</div></div>
-      <div class="item"><div class="tag">섀도</div><div class="txt"><b>그림자가 경계에 깎이면 무조건 반려</b> — 섀도는 그룹 래퍼에 한&nbsp;번만, 마스크에 잘린 장식도 금지입니다</div></div>
-      <div class="item"><div class="tag">타이포</div><div class="txt"><b>카피를 두 등급으로 나눕니다</b> — 대충 봐도 읽혀야 할 문장과 집중해서 읽는 문장(카드 안 본문)을 구분해 크기를 정합니다</div></div>
+      <div class="item"><div class="tag">상자</div><div class="txt"><b>글 상자 높이를 고정하지 않아요.</b><span class="l">글이 길어지면 상자도 같이 늘어나요.</span><span class="l">직접 재 보니 글이 잘린 4건이</span><span class="l">전부 높이를 고정해 둔 상자였어요</span></div></div>
+      <div class="item"><div class="tag">검사</div><div class="txt"><b>마무리 전에 잘린 글이 없는지 전부 재 봐요.</b><span class="l">캡처 화면으로는 잘린 글이</span><span class="l">원래 짧은 글처럼 보여서 놓치기 쉽거든요</span></div></div>
+      <div class="item"><div class="tag">역할</div><div class="txt"><b>글자마다 맡은 역할이 있어요.</b><span class="l">제목·본문·캡션·배지 같은 역할&nbsp;22가지와</span><span class="l">후기 카드·비교표 같은 블록&nbsp;33가지를 정리해서,</span><span class="l">역할마다 크기와 색을 정해 뒀어요.</span><span class="l">회색은 캡션·각주 같은 보조 글에만 써요</span></div></div>
+      <div class="item"><div class="tag">목록</div><div class="txt"><b>목록 앞 점이 첫 줄에 딱 맞아요.</b><span class="l">점(•)을 본문과 같은 크기·줄 간격의 글자로 넣어서,</span><span class="l">여러 줄이어도 어긋나지 않아요</span></div></div>
+      <div class="item"><div class="tag">그림자</div><div class="txt"><b>그림자가 잘려 보이면 다시 만들어요.</b><span class="l">그림자는 묶음 전체에 한&nbsp;번만 넣어서</span><span class="l">테두리에 걸리지 않게 하고,</span><span class="l">틀에 걸려 잘린 장식도 쓰지 않아요</span></div></div>
+      <div class="item"><div class="tag">크기</div><div class="txt"><b>훑어보는 글과 읽는 글의 최소 크기를 나눴어요.</b><span class="l">폭&nbsp;860px 기준으로</span><span class="l">대충 봐도 읽혀야 하는 글은 39px&nbsp;이상,</span><span class="l">카드 안에서 찬찬히 읽는 글은 34px을 기본으로 써요</span></div></div>
     </div>
   </div>
 

@@ -176,7 +176,7 @@ wrapper.resize(markerSize, body.fontSize * lineHeightRatio);   // ← 공식
 
 ## 7. 기계 검증 — 완료 전 전수 판정식
 
-**`build-recipes.md` §1 자가검증에 편입할 실행 코드.** 눈으로 스크린샷을 봐서는 잘린 글자를 못 찾는다(잘린 결과가 "원래 짧은 글"처럼 보이기 때문). 아래 4식으로 전수 대조한다.
+**`build-recipes.md` §1 자가검증에 편입할 실행 코드.** 눈으로 스크린샷을 봐서는 잘린 글자를 못 찾는다(잘린 결과가 "원래 짧은 글"처럼 보이기 때문). 아래 4식으로 전수 대조한다. **①은 세로 오토레이아웃만 보므로 가로 오토레이아웃의 세로 잠금은 ①-b가 잡는다.** 2026-09-07 세컨드브레인 페이지 `11:106`(HORIZONTAL, 높이 480 고정, 자식 높이 504 → 24px 잘림)이 판정식을 통과해 사각지대로 실측 발견됐다.
 
 ```js
 // 섹션 루트에서 실행. 반환이 빈 배열이어야 통과.
@@ -190,6 +190,11 @@ function auditHierarchy(root) {
       const need = kids.reduce((s, c) => s + c.height, 0)
                  + n.itemSpacing * (kids.length - 1) + n.paddingTop + n.paddingBottom;
       if (need > n.height + 1) issues.push(`세로넘침 ${n.id} "${n.name}" +${Math.round(need - n.height)}`);
+    }
+    // ①-b 가로 오토레이아웃의 세로 잠금 — 가장 높은 자식 + 상하패딩이 잠근 높이를 넘는다
+    if (n.layoutMode === 'HORIZONTAL' && n.layoutSizingVertical === 'FIXED' && kids.length) {
+      const need = Math.max(...kids.map(c => c.height)) + n.paddingTop + n.paddingBottom;
+      if (need > n.height + 1) issues.push(`세로넘침(가로AL) ${n.id} "${n.name}" +${Math.round(need - n.height)}`);
     }
     // ② 가로 넘침 — 부모 안쪽 폭보다 자식이 넓다
     if (AL(n)) {
@@ -212,7 +217,7 @@ function auditHierarchy(root) {
 }
 ```
 
-**①②는 위반이면 무조건 결함**이다(§6 선언이 있으면 그 노드만 면제). **③④는 의심 신호**로, 발견 시 확인 후 판단한다 — ④는 반복 카드처럼 정당한 경우가 있다.
+**①①-b②는 위반이면 무조건 결함**이다(§6 선언이 있으면 그 노드만 면제). **③④는 의심 신호**로, 발견 시 확인 후 판단한다 — ④는 반복 카드처럼 정당한 경우가 있다.
 
 ---
 
